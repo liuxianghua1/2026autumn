@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}注册 - 新豆瓣{% endblock %}
+{% block content %}
+<h1>注册</h1>
+<form method="post" action="{{ url_for('register') }}">
+  <p>用户名 <input name="username" required></p>
+  <p>昵称 <input name="nickname"></p>
+  <p>密码 <input name="password" type="password" required></p>
+  <button type="submit">注册</button>
+</form>
+{% endblock %}

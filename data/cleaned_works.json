@@ -1,0 +1,62 @@
+[
+  {
+    "title": "肖申克的救赎",
+    "work_type": "movie",
+    "release_year": 1994,
+    "creator": "弗兰克·德拉邦特",
+    "intro": "希望是这个世界上最美好的东西。",
+    "tags": [
+      "剧情",
+      "经典"
+    ],
+    "initial_rating": 9.7,
+    "short_comments": [
+      {
+        "score": 5,
+        "comment": "希望是这个世界上最美好的东西。"
+      },
+      {
+        "score": 4,
+        "comment": "自由需要耐心。"
+      }
+    ]
+  },
+  {
+    "title": "霸王别姬",
+    "work_type": "movie",
+    "release_year": 1993,
+    "creator": "陈凯歌",
+    "intro": "戏梦人生，梨园浮沉。",
+    "tags": [
+      "剧情",
+      "爱情",
+      "华语"
+    ],
+    "initial_rating": 9.6,
+    "short_comments": [
+      {
+        "score": 5,
+        "comment": "戏台上的一生，看得人久久说不出话。"
+      }
+    ]
+  },
+  {
+    "title": "千与千寻",
+    "work_type": "movie",
+    "release_year": 2001,
+    "creator": "宫崎骏",
+    "intro": "少女误入神灵世界，在汤屋中学会劳动、记忆与勇气。",
+    "tags": [
+      "动画",
+      "奇幻",
+      "家庭"
+    ],
+    "initial_rating": 9.4,
+    "short_comments": [
+      {
+        "score": 5,
+        "comment": "千寻的成长没有一句说教，全在细节里。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ col.name }} - 新豆瓣{% endblock %}
+{% block content %}
+<h1>{{ col.name }}</h1>
+<p class="meta">创建者：{{ col.nickname }} · {{ col.description }}</p>
+<ul>
+{% for i in items %}<li><a href="{{ url_for('work_detail',work_id=i.work_id) }}">{{ i.title }}</a> — {{ i.recommendation }}
+  <form class="inline" method="post" action="{{ url_for('remove_collection_item',collection_id=col.collection_id,work_id=i.work_id) }}"><button type="submit">移除</button></form>
+</li>{% else %}<li>片单为空。</li>{% endfor %}
+</ul>
+<h2>添加作品</h2>
+<form method="post" action="{{ url_for('add_collection_item',collection_id=col.collection_id) }}">
+  作品 ID <input name="work_id" type="number" min="1" required>
+  推荐语 <input name="recommendation" size="40">
+  <button type="submit">加入片单</button>
+</form>
+{% endblock %}

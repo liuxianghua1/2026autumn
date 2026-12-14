@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}关注动态 - 新豆瓣{% endblock %}
+{% block content %}
+<h1>关注动态</h1>
+<ul>
+{% for r in rows %}<li>{{ r.nickname }} 评价了 <a href="{{ url_for('work_detail',work_id=r.work_id) }}">{{ r.title }}</a> {{ r.score }}★ : {{ r.comment }} <span class="meta">{{ r.created_at }}</span></li>{% else %}<li>暂无动态，去关注一些用户吧。</li>{% endfor %}
+</ul>
+{% endblock %}

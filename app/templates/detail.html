@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ work.title }} - 新豆瓣{% endblock %}
+{% block content %}
+<h1>{{ work.title }}</h1>
+<p class="meta">{{ work.work_type }} · {{ work.release_year }} · {{ work.creator }}</p>
+<p>标签：{{ tags|map(attribute='tag_name')|join(' / ') }}</p>
+<p>{{ work.intro }}</p>
+<p class="score">平均分 {{ stats.avg_score }} / 评分人数 {{ stats.rating_count }}</p>
+<p class="meta">星级分布：1★ {{ stats.star1_count }} · 2★ {{ stats.star2_count }} · 3★ {{ stats.star3_count }} · 4★ {{ stats.star4_count }} · 5★ {{ stats.star5_count }}</p>
+
+{% if session.user %}
+<section>
+  <h2>我的评分与短评</h2>
+  <form method="post" action="{{ url_for('save_rating', work_id=work.work_id) }}">
+    星级 <select name="score">
+      {% for n in range(1,6) %}<option value="{{ n }}" {% if mine and mine.score==n %}selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select>
+    <input name="comment" placeholder="短评" size="50" value="{{ mine.comment if mine else '' }}">
+    <button type="submit">{{ '修改' if mine else '发表' }}</button>
+  </form>
+  <form method="post" action="{{ url_for('set_status', work_id=work.work_id) }}" class="bar">
+    状态 <select name="status">
+      {% for v,label in [('want','想看'),('doing','在看'),('done','看过')] %}
+        <option value="{{ v }}" {% if my_status==v %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">标记</button>
+  </form>
+  {% if mine %}<form method="post" action="{{ url_for('delete_rating', work_id=work.work_id) }}"><button type="submit">删除我的评分</button></form>{% endif %}
+  <form method="post" action="{{ url_for('collections') }}" class="bar">
+    <button type="button" onclick="location.href='{{ url_for('collections') }}'">去片单管理</button>
+  </form>
+</section>
+{% else %}<p><a href="{{ url_for('login') }}">登录</a>后可评分、短评与标记状态。</p>{% endif %}
+
+<h2>全部短评</h2>
+<ul>
+{% for r in reviews %}
+  <li>
+    <strong>{{ r.nickname }}</strong> {{ r.score }}★ : {{ r.comment }}
+    <span class="meta">有用 {{ r.like_count }}</span>
+    {% if session.user %}
+      <form class="inline" method="post" action="{{ url_for('like_review', rating_id=r.rating_id) }}"><button type="submit">有用</button></form>
+      <form class="inline" method="post" action="{{ url_for('unlike_review', rating_id=r.rating_id) }}"><button type="submit">取消</button></form>
+    {% endif %}
+  </li>
+{% else %}<li>暂无短评。</li>{% endfor %}
+</ul>
+{% endblock %}

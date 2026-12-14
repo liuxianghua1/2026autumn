@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, "Microsoft YaHei", sans-serif; color:#222; background:#fafafa; }
+header { background:#2b2b2b; padding:12px 24px; display:flex; align-items:center; gap:24px; }
+header .brand { color:#fff; font-size:20px; font-weight:bold; text-decoration:none; }
+header nav a { color:#ddd; text-decoration:none; margin-right:16px; }
+header nav a:hover { color:#fff; }
+main { max-width:900px; margin:24px auto; padding:0 16px; }
+h1 { font-size:24px; }
+.meta { color:#888; font-size:13px; }
+.score { color:#e09015; font-weight:bold; }
+.tags { color:#557; font-size:13px; }
+.bar { display:flex; gap:10px; align-items:center; margin:16px 0; flex-wrap:wrap; }
+.work-list { list-style:none; padding:0; }
+.work-list li { background:#fff; border:1px solid #eee; padding:12px 14px; margin-bottom:8px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+.work-list li a { font-size:17px; text-decoration:none; color:#111; font-weight:600; }
+input, select, button { padding:6px 10px; font-size:14px; border:1px solid #ccc; }
+button { background:#42bd56; color:#fff; border:0; cursor:pointer; }
+button:hover { background:#36a348; }
+form.inline { display:inline; margin-left:6px; }
+form.inline button { padding:3px 8px; background:#888; }
+.flash { background:#fff3cd; padding:10px 14px; margin-bottom:14px; }
+section { background:#fff; border:1px solid #eee; padding:14px; margin:20px 0; }

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}新豆瓣{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('index') }}">新豆瓣</a>
+  <nav>
+    <a href="{{ url_for('index') }}">作品</a>
+    <a href="{{ url_for('ranking') }}">榜单</a>
+    {% if session.user %}
+      <a href="{{ url_for('feed') }}">动态</a>
+      <a href="{{ url_for('collections') }}">片单</a>
+      <a href="{{ url_for('me') }}">{{ session.user.nickname }}</a>
+      <a href="{{ url_for('logout') }}">退出</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">登录</a>
+      <a href="{{ url_for('register') }}">注册</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="flash">{{ messages|join(' / ') }}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

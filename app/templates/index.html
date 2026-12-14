@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}作品列表 - 新豆瓣{% endblock %}
+{% block content %}
+<h1>作品浏览</h1>
+<form class="bar" method="get" action="{{ url_for('index') }}">
+  <input name="q" placeholder="作品名称关键词" value="{{ q }}">
+  <select name="tag">
+    <option value="">全部标签</option>
+    {% for t in tags %}<option value="{{ t.tag_name }}" {% if t.tag_name==tag %}selected{% endif %}>{{ t.tag_name }}</option>{% endfor %}
+  </select>
+  <button type="submit">搜索 / 筛选</button>
+</form>
+<ul class="work-list">
+{% for w in works %}
+  <li>
+    <a href="{{ url_for('work_detail', work_id=w.work_id) }}">{{ w.title }}</a>
+    <span class="meta">{{ w.work_type }} · {{ w.release_year }} · {{ w.creator }}</span>
+    <span class="score">{{ '%.2f'|format(w.avg_score) }} 分 / {{ w.rating_count }} 人</span>
+    <span class="tags">{{ w.tags|join(' / ') }}</span>
+  </li>
+{% else %}<li>没有符合条件的作品。</li>{% endfor %}
+</ul>
+{% endblock %}

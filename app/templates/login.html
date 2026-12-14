@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}登录 - 新豆瓣{% endblock %}
+{% block content %}
+<h1>登录</h1>
+<form method="post" action="{{ url_for('login') }}">
+  <p>用户名 <input name="username" required></p>
+  <p>密码 <input name="password" type="password" required></p>
+  <button type="submit">登录</button>
+</form>
+<p>示例账号：alice / 123456</p>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}高分榜单 - 新豆瓣{% endblock %}
+{% block content %}
+<h1>高分榜单</h1>
+<ol>
+{% for r in rows %}
+  <li><a href="{{ url_for('work_detail',work_id=r.work_id) }}">{{ r.title }}</a>
+      {{ r.avg_score }} 分（{{ r.rating_count }} 人）
+      <span class="meta">5★{{ r.star5_count }} 4★{{ r.star4_count }} 3★{{ r.star3_count }} 2★{{ r.star2_count }} 1★{{ r.star1_count }}</span></li>
+{% endfor %}
+</ol>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}个人中心 - 新豆瓣{% endblock %}
+{% block content %}
+<h1>个人记录</h1>
+<h2>我的评分与短评</h2>
+<ul>{% for r in ratings %}<li><a href="{{ url_for('work_detail',work_id=r.work_id) }}">{{ r.title }}</a> {{ r.score }}★ : {{ r.comment }}</li>{% else %}<li>暂无</li>{% endfor %}</ul>
+<h2>标记状态</h2>
+<ul>{% for s in statuses %}<li><a href="{{ url_for('work_detail',work_id=s.work_id) }}">{{ s.title }}</a> — {{ s.status }}</li>{% else %}<li>暂无</li>{% endfor %}</ul>
+<h2>我的片单</h2>
+<ul>{% for c in collections %}<li><a href="{{ url_for('collection_detail',collection_id=c.collection_id) }}">{{ c.name }}</a></li>{% else %}<li>暂无</li>{% endfor %}</ul>
+<h2>关注 / 粉丝</h2>
+<p>关注：{% for u in following %}{{ u.nickname }} {% else %}无{% endfor %}</p>
+<p>粉丝：{% for u in followers %}{{ u.nickname }} {% else %}无{% endfor %}</p>
+{% endblock %}

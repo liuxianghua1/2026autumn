@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}我的片单 - 新豆瓣{% endblock %}
+{% block content %}
+<h1>我的片单</h1>
+<form method="post" action="{{ url_for('create_collection') }}">
+  <input name="name" placeholder="片单名称" required>
+  <input name="description" placeholder="简介" size="40">
+  <button type="submit">创建</button>
+</form>
+<ul>
+{% for c in rows %}<li><a href="{{ url_for('collection_detail',collection_id=c.collection_id) }}">{{ c.name }}</a> — {{ c.description }}（{{ c.item_count }} 部）
+  <form class="inline" method="post" action="{{ url_for('delete_collection',collection_id=c.collection_id) }}"><button type="submit">删除</button></form>
+</li>{% else %}<li>还没有片单。</li>{% endfor %}
+</ul>
+{% endblock %}

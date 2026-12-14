@@ -11,7 +11,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT.parent / "大作业二_新豆瓣系统开发_项目完成报告.docx"
+OUT = ROOT.parent / "大作业二_新豆瓣系统开发_项目完成报告_提交版.docx"
 ER = ROOT / "docs" / "er_diagram.png"
 
 
@@ -96,7 +96,7 @@ def main():
     normal._element.rPr.rFonts.set(qn("w:eastAsia"), "微软雅黑")
     add_footer_number(doc)
 
-    # 标题（无仓库地址：本项目未使用远程仓库）
+    # 标题与仓库地址（按提交要求，报告开头写明仓库地址）
     t = doc.add_paragraph()
     t.alignment = WD_ALIGN_PARAGRAPH.CENTER
     t.paragraph_format.space_after = Pt(6)
@@ -106,6 +106,9 @@ def main():
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(10)
     set_font(p.add_run("项目完成报告"), size=13, bold=True)
+
+    add_para(doc, "仓库地址：https://github.com/liuxianghua1/2026autumn",
+             size=10, first_indent=False, color=(0x55, 0x55, 0x55))
 
     add_para(doc, "说明：本项目已在本地 PostgreSQL 17 环境实际建库、导入示例数据并运行测试，"
                   "16 条 pytest 用例全部通过，另有 SQL 层约束与触发器同步验证结果均正常，详见第五节与 docs/test_cases.md。",
